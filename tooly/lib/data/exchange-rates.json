@@ -3,28 +3,28 @@
     {
       "currency": "미국 달러",
       "code": "USD",
-      "rate": 1359
+      "rate": 1340.6
     },
     {
       "currency": "유럽연합 유로",
       "code": "EUR",
-      "rate": 1567.13
+      "rate": 1483.44
     },
     {
       "currency": "일본 엔(100)",
       "code": "JPY",
-      "rate": 869.52
+      "rate": 843.56
     },
     {
       "currency": "중국 위안",
       "code": "CNY",
-      "rate": 145.12
+      "rate": 140.14
     },
     {
       "currency": "영국 파운드",
       "code": "GBP",
-      "rate": 1826.31
+      "rate": 1775.98
     }
   ],
-  "updatedAt": "2026-11-01"
+  "updatedAt": "2026-12-01"
 }
