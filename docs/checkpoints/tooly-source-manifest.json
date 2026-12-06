@@ -5,7 +5,7 @@
     "docs/checkpoints/tooly-source-manifest.json"
   ],
   "fileCount": 364,
-  "totalBytes": 5323535,
+  "totalBytes": 5324097,
   "files": [
     {
       "path": ".claude/launch.json",
@@ -384,8 +384,8 @@
     },
     {
       "path": "research/2026-12-06-base-rate-current-source.md",
-      "bytes": 4743,
-      "sha256": "d239bc15de3a58c63409c1d9fe9ef357e24aa9f284cec95fef842933e4a1a64b"
+      "bytes": 5305,
+      "sha256": "76c2a2ec42fe1fc9c0a74020f4f94f16c577e7c3e4a3e92eb848b144c995aaec"
     },
     {
       "path": "research/raw/2026-09-09-google-readonly-evidence.md",
