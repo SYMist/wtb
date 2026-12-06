@@ -5,7 +5,7 @@
     "docs/checkpoints/tooly-source-manifest.json"
   ],
   "fileCount": 364,
-  "totalBytes": 5324097,
+  "totalBytes": 5324249,
   "files": [
     {
       "path": ".claude/launch.json",
@@ -59,8 +59,8 @@
     },
     {
       "path": "CURRENT.md",
-      "bytes": 29100,
-      "sha256": "ebb1d9c07c2c226914081ed3bb912e5b77e543dea317146756ad09dde9a5e032"
+      "bytes": 29252,
+      "sha256": "bca20983c9668bba3d729bf8775b59377cb70129f0db5d5527c7ddc4f193f7e8"
     },
     {
       "path": "design/stitch_tooly_minimalist_finance_blog.zip",
