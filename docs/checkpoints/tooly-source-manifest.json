@@ -4,8 +4,8 @@
   "exclusions": [
     "docs/checkpoints/tooly-source-manifest.json"
   ],
-  "fileCount": 363,
-  "totalBytes": 5318452,
+  "fileCount": 364,
+  "totalBytes": 5323535,
   "files": [
     {
       "path": ".claude/launch.json",
@@ -59,8 +59,8 @@
     },
     {
       "path": "CURRENT.md",
-      "bytes": 28758,
-      "sha256": "1359b791dd7b2cec7a01c3effca773c8507b9e71454974183ad28165e2e0da73"
+      "bytes": 29100,
+      "sha256": "ebb1d9c07c2c226914081ed3bb912e5b77e543dea317146756ad09dde9a5e032"
     },
     {
       "path": "design/stitch_tooly_minimalist_finance_blog.zip",
@@ -381,6 +381,11 @@
       "path": "research/2026-10-23-prepayment-deferral.md",
       "bytes": 9288,
       "sha256": "2e525078292f67e30933cb1db6170be66728723fd05fc555cf41fb57de438fa4"
+    },
+    {
+      "path": "research/2026-12-06-base-rate-current-source.md",
+      "bytes": 4743,
+      "sha256": "d239bc15de3a58c63409c1d9fe9ef357e24aa9f284cec95fef842933e4a1a64b"
     },
     {
       "path": "research/raw/2026-09-09-google-readonly-evidence.md",
@@ -1509,8 +1514,8 @@
     },
     {
       "path": "tooly/lib/data/base-rate-decisions.test.ts",
-      "bytes": 4928,
-      "sha256": "2a19fec39eb673140c8e275fedd8335ba9e843cf290e0040a8acd53d997f83c3"
+      "bytes": 4926,
+      "sha256": "5781a41a3631896cc506056bdbe467a51690ffef9b29829565d59389c7a80b50"
     },
     {
       "path": "tooly/lib/data/base-rate-decisions.ts",

@@ -19,8 +19,10 @@
 ## 검증과 운영 반영
 
 - 통과: `npm run test:base-rate-decisions`, `npm run test:base-rate-month`, `npm run test:series`, `npm run lint`, `npx tsc --noEmit`. 금리 fetch 재실행 결과 3.25%/2026-11-26, `dataChanged=false`, 은행 금리 갱신일 2026-08-27 보존.
-- Cloudflare OpenNext production build: 기록 예정.
-- GitHub `main`, Cloudflare 배포 버전, 운영 HTTP/SSR, 390×844 검수: 기록 예정.
+- `npm run build:cf` 통과: OpenNext 1.19.1 / Next.js 16.2.3, 129개 페이지 생성, Worker bundle 빌드 성공.
+- main 커밋 `26f3ea19508721ee86cadf6b3b2c9e9ac6b6ae20` 원격 SHA와 일치. GitHub check-run 145988889245 `Workers Builds: wtb`는 `success`이며 실행 시각은 2026-12-06 06:52:22 UTC다. Cloudflare Build ID `adb20777-7d9c-4553-9df4-5a029cde36b2`, Worker Version ID `9136d923-4796-4c69-99e5-fb8f35dd7e50`가 결과에 명시됐다.
+- 새 브라우저 탭에서 기본 `/data/rates/base` 응답을 열어 3.25%·2026-11-26 결정과 별도 공식 확인일 2026-12-06을 확인했다. 고유 쿼리 URL에서도 같은 현재값, ECOS 최신 2026-10 3.00%, 월별 평균·표 구간 보존을 확인했다. 허브 `/data/rates`는 기준금리 카드 3.25%·2026-11-26 결정, 주담대 카드는 4.98%·2026-10으로 표시한다. 전월세 계산기는 법정 전환율 5.25%와 3.25%+2%, 적용 결정일 2026-11-26을 보인다. 주택대출 계산기의 은행 금리 5개와 표시 기준일 2026-08-27은 유지됐다.
+- 결정일 SSR 경계 확인: 2026-11-25는 3.00%, 2026-11-26은 3.25%; 2008-10-27은 4.25%. 테스트에서 2020-05-27/28과 과거 고정 행도 통과했다. `/data/rates/base` 390×844 화면은 카드·선택기·결정일 정보를 세로로 표시했다. 문서 전체 `scrollWidth` 1200은 외부 광고 iframe/위젯의 넓이 때문에 발생해 앱 본문 폭과 구분되지 않으므로 무가로넘침으로 단정하지 않는다.
 
 ## Search Console 통지
 

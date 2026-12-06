@@ -9,7 +9,7 @@
 
 - 한국은행 공식 결정은 2026-11-26 3.00%→3.25%이며, ECOS 월말 최신 공개값은 2026-10 3.00%다. 12/1 ECOS workflow의 전 단계는 성공했다. 수집 실패가 아니라 현재값 소비자가 월말 시계열을 공식 결정값처럼 사용한 원천 선택 오류를 확인했다.
 - 현재금리 데이터·금리 허브·기준금리 페이지·전월세 법정전환율의 원천과 날짜를 분리해 수정했다. 은행 금리 배열과 은행 자료일, ECOS 월별 시계열·과거값 및 계산기 예시 입력은 유지한다. 상세 근거·테스트는 [현재 금리 원천 정합성](research/2026-12-06-base-rate-current-source.md)에 둔다.
-- 기준금리 결정일·월말 값 경계, 과거 회귀, 시계열 merge guard, lint, TypeScript와 Cloudflare 빌드가 통과했다. main 반영·기존 Cloudflare Workers Builds·운영 HTTP/SSR·390×844 화면 확인은 다음 완료 단계다.
+- 기준금리 결정일·월말 값 경계, 과거 회귀, 시계열 merge guard, lint, TypeScript와 Cloudflare 빌드가 통과했다. `26f3ea19508721ee86cadf6b3b2c9e9ac6b6ae20`을 원격 main에 push했고 기존 Workers Builds가 성공했다. Worker version `9136d923-4796-4c69-99e5-fb8f35dd7e50` 생성과 실제 운영 반영을 각각 확인했다. 운영 기본 URL과 독립 쿼리 URL, 허브·전월세 계산기 SSR, 결정 경계값 및 390×844 화면을 검수했다. 세부 근거는 [현재 금리 원천 정합성](research/2026-12-06-base-rate-current-source.md)에 둔다.
 - Google Search Console 메일은 2026-12-04 데이터 수집 시작 알림이며 오류 통보가 아니다. 속성 보고서·색인·사이트맵·대표 URL 검사 결과의 상세는 비공개 [관찰 기록](/Users/suyeon/Workspace/ProjectOutputs/Tooly/private/research/2026-12-06-base-rate-gsc/gsc-observation.md)에 둔다. 낮은 초기 노출만으로 SEO 전면 변경을 하지 않았다.
 
 ### 완료 — 선납이연 6기능 (2026-10-23)
