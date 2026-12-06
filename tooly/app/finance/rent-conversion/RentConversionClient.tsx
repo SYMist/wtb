@@ -170,7 +170,7 @@ export default function RentConversionClient({
                       {LEGAL_RATE.toFixed(2)}%
                     </span>{" "}
                     (기준금리 {interestRates.baseRate}% + 2%,{" "}
-                    {interestRates.updatedAt} 기준)
+                    {interestRates.baseRateDate} 결정 기준)
                   </p>
                   <button
                     onClick={() => setConversionRate(LEGAL_RATE)}

@@ -31,6 +31,7 @@ type SeriesData = {
 
 const data = baseRateData as SeriesData;
 const decisions = decisionData as BaseRateDecisionSnapshot;
+const currentDecision = decisions.series.at(-1)!;
 const MAY_2020_RATE = data.series.find((point) => point.date === "2020-05");
 
 const PAGE_URL = "https://tooly.deluxo.co.kr/data/rates/base";
@@ -48,8 +49,8 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     description: result.kind === "found"
       ? `${result.requested} 기준 유효한 ${result.system}는 ${result.point.rate.toFixed(2)}%입니다. 한국은행 공식 변경일 이력으로 조회했습니다.`
       : MAY_2020_RATE
-        ? `2020년 5월 말 한국은행 기준금리는 ${MAY_2020_RATE.rate.toFixed(2)}%입니다. 현재 ${data.latest.rate}% (${data.latest.date} 기준)와 2000년 이후 월별 기준금리를 비교하세요.`
-        : `현재 한국은행 기준금리는 ${data.latest.rate}% (${data.latest.date} 기준)입니다. 2000년 이후 월별 기준금리를 비교하세요.`,
+        ? `현재 한국은행 기준금리는 ${currentDecision.rate.toFixed(2)}% (${currentDecision.date} 결정)입니다. 2020년 5월 말 ${MAY_2020_RATE.rate.toFixed(2)}% 등 2000년 이후 월말 시계열과 비교하세요.`
+        : `현재 한국은행 기준금리는 ${currentDecision.rate.toFixed(2)}% (${currentDecision.date} 결정)입니다. 월말 시계열은 ${data.latest.date}까지 수록되어 있습니다.`,
     alternates: { canonical: PAGE_URL },
     openGraph: { title, description: "한국은행 공식 변경일과 과거 월별 시계열 데이터.", url: PAGE_URL, type: "article" },
   };
@@ -82,6 +83,7 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
     : null;
   const { series, latest, stats, updatedAt, checkedAt } = data;
   const change = computeChange(series);
+  const previousMonth = series.at(-2)!;
   const recentPeak = findPeak(series);
   const firstRate = series[0];
   // 한 문자열로 만들어 단일 텍스트 노드로 렌더한다. JSX 안에서 값을 조각내면
@@ -99,7 +101,7 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
     "@type": "Dataset",
     name: "한국은행 기준금리 월별 시계열",
     description:
-      "2000년 1월부터 현재까지의 한국은행 기준금리 월별 데이터. 한국은행 ECOS Open API 원천.",
+      `한국은행 ECOS 기준금리 월말 시계열 ${series[0].date}~${latest.date}. 현재 공식 결정값 ${currentDecision.rate.toFixed(2)}% (${currentDecision.date} 결정).`,
     url: PAGE_URL,
     creator: { "@type": "Organization", name: "한국은행" },
     distributor: { "@type": "Organization", name: "Tooly" },
@@ -126,7 +128,7 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
     },
     {
       q: "기준금리 데이터는 얼마나 자주 갱신되나요?",
-      a: `이 페이지는 한국은행 ECOS Open API를 통해 월 단위로 수집됩니다. 데이터 최종 변경일: ${updatedAt}${checkedAtNote}.`,
+      a: `월말 시계열은 한국은행 ECOS Open API를 통해 월 단위로 수집됩니다. 시계열 최종 변경일: ${updatedAt}${checkedAtNote}. 현재 공식 결정값은 한국은행 변경 이력 기준 ${currentDecision.rate.toFixed(2)}%이며 ${currentDecision.date}에 결정됐습니다 (공식 이력 확인 ${decisions.checkedAt}).`,
     },
   ];
 
@@ -211,14 +213,14 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
             <div className="rounded-lg border border-border bg-background p-4">
               <p className="text-xs text-text-secondary">현재</p>
               <p className="mt-1 text-2xl font-bold text-primary">
-                {latest.rate}%
+                {currentDecision.rate.toFixed(2)}%
               </p>
               <p className="mt-1 text-[11px] text-text-secondary">
-                {formatYM(latest.date)}
+                {currentDecision.date} 결정
               </p>
             </div>
             <div className="rounded-lg border border-border bg-background p-4">
-              <p className="text-xs text-text-secondary">전월 대비</p>
+              <p className="text-xs text-text-secondary">월말 시계열 전월 대비</p>
               <p
                 className={`mt-1 text-2xl font-bold ${
                   change > 0
@@ -233,7 +235,7 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
                   : `${change > 0 ? "+" : ""}${change.toFixed(2)}%p`}
               </p>
               <p className="mt-1 text-[11px] text-text-secondary">
-                직전월 비교
+                {previousMonth.date} → {latest.date} ECOS
               </p>
             </div>
             <div className="rounded-lg border border-border bg-background p-4">
@@ -275,12 +277,16 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
                 : `데이터 갱신 ${updatedAt}`}
             </span>
           </p>
+          <p className="mt-2 text-xs text-text-secondary">
+            현재 공식 결정 이력 확인 {decisions.checkedAt} · 최신 결정 {currentDecision.date}
+          </p>
         </section>
 
         <BaseRateMonthLookup
           series={series}
           latest={latest}
-          checkedAt={checkedAt}
+          current={currentDecision}
+          checkedAt={decisions.checkedAt}
         />
 
         <section id="decision-date" className="mb-8 rounded-lg border border-border bg-background p-4 sm:p-6">
@@ -333,33 +339,31 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
             지금 기준금리가 의미하는 것
           </h2>
           <p>
-            {formatYM(latest.date)} 현재 한국은행 기준금리는{" "}
-            <strong className="text-text-primary">{latest.rate}%</strong>
-            입니다. 2000년 1월의{" "}
+            현재 한국은행 기준금리는 {currentDecision.date} 결정 기준{" "}
+            <strong className="text-text-primary">{currentDecision.rate.toFixed(2)}%</strong>
+            입니다. 월말 시계열은 {formatYM(latest.date)}까지 수록됐습니다. 2000년 1월의{" "}
             <strong className="text-text-primary">{firstRate.rate}%</strong>
-            와 비교하면 {(latest.rate - firstRate.rate).toFixed(2)}%p{" "}
-            {latest.rate > firstRate.rate ? "높고" : "낮고"}, 2000년 이후 평균{" "}
+            와 비교하면 {(currentDecision.rate - firstRate.rate).toFixed(2)}%p{" "}
+            {currentDecision.rate > firstRate.rate ? "높고" : "낮고"}, 2000년 이후 평균{" "}
             <strong className="text-text-primary">{stats.average}%</strong>
-            보다 {(latest.rate - stats.average).toFixed(2)}%p{" "}
-            {latest.rate > stats.average ? "높은" : "낮은"} 수준입니다.
+            보다 {(currentDecision.rate - stats.average).toFixed(2)}%p{" "}
+            {currentDecision.rate > stats.average ? "높은" : "낮은"} 수준입니다.
           </p>
           <p>
-            최근 5년 내 고점은 {formatYM(recentPeak.date)}의{" "}
+            최근 5년 월말 시계열 고점은 {formatYM(recentPeak.date)}의{" "}
             <strong className="text-text-primary">{recentPeak.rate}%</strong>
             였으며, 현재 대비{" "}
-            {(recentPeak.rate - latest.rate).toFixed(2)}%p 차이가 납니다. 기준금리는
+            {(recentPeak.rate - currentDecision.rate).toFixed(2)}%p 차이가 납니다. 기준금리는
             대출 이자, 예금 이자, 채권 수익률, 환율, 부동산·주식 등 자산시장에
             직·간접적인 영향을 주기 때문에 개인 재무 계획에서 반드시 체크해야
             하는 숫자입니다.
           </p>
           <p>
-            이 페이지는 한국은행 ECOS Open API에서 월 단위로 집계되는 원천
-            데이터를 기반으로 합니다. 금통위가 금리를 동결·인상·인하할 때마다
-            곧 반영됩니다.
+            월말 시계열은 한국은행 ECOS Open API 자료이며, 현재값과 결정일은 한국은행 공식 변경 이력에서 확인합니다. 월별 ECOS 자료가 아직 나오지 않은 최신 결정은 월말 시계열과 별도로 표시합니다.
           </p>
           {/* Block 3.5: 인라인 CTA — 프로즈 안 링크(하단 CTA는 노출률이 낮다) */}
           <p>
-            지금의 {latest.rate}%가 내 돈에 얼마로 찍히는지는 예치 기간과 금액에
+            현재 기준금리 {currentDecision.rate.toFixed(2)}%가 내 돈에 얼마로 찍히는지는 예치 기간과 금액에
             따라 달라집니다. 금리 0.5%p 차이가 만기 금액을 얼마나 바꾸는지{" "}
             <TrackedCtaLink
               href="/finance/deposit-calculator"
@@ -477,7 +481,7 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
           </h2>
           <ul className="list-inside list-disc space-y-1">
             <li>
-              원천: 한국은행 경제통계시스템 (ECOS) ·{" "}
+              월말 시계열 원천: 한국은행 경제통계시스템 (ECOS) ·{" "}
               <a
                 href="https://ecos.bok.or.kr/"
                 target="_blank"
@@ -487,9 +491,9 @@ export default async function BaseRatePage({ searchParams }: { searchParams: Sea
                 ecos.bok.or.kr
               </a>
             </li>
-            <li>집계 단위: 월말 기준금리 (금통위 결정 반영)</li>
-            <li>데이터 최종 변경일: {updatedAt}</li>
-            {checkedAt && <li>원천 최종 확인일: {checkedAt}</li>}
+            <li>집계 단위: 월말 기준금리. 최신 수록월 {latest.date} · 데이터 최종 변경일 {updatedAt}{checkedAt && ` · ECOS 확인 ${checkedAt}`}</li>
+            <li>현재 공식 결정값: {currentDecision.rate.toFixed(2)}% · 적용 결정일 {currentDecision.date} · 한국은행 공식 변경 이력 확인 {decisions.checkedAt}</li>
+            <li>현재 결정 이력 원천: <a className="text-primary hover:underline" href={decisions.sourceUrl} target="_blank" rel="noopener noreferrer">한국은행 기준금리 변동 추이 공식 목록</a></li>
             <li>
               본 데이터는 참고용입니다. 투자·대출 등 실제 의사결정 시 금융기관·
               한국은행 공식 자료를 반드시 확인하세요.

@@ -18,7 +18,7 @@ const rows = [
 const snapshot = {
   sourceUrl: "https://www.bok.or.kr/portal/singl/baseRate/list.do?menuNo=200677",
   series: rows,
-  checkedAt: "2026-10-18",
+  checkedAt: "2026-12-06",
   firstChangeDate: rows[0].date,
   lastChangeDate: rows[rows.length - 1].date,
 };
@@ -48,7 +48,12 @@ if (may27.kind === "found") assert.equal(may27.point.rate, 0.75);
 const may28 = resolveBaseRateDate(snapshot, "2020-05-28");
 assert.equal(may28.kind, "found");
 if (may28.kind === "found") assert.equal(may28.point.rate, 0.5);
-assert.equal(resolveBaseRateDate(snapshot, "2026-10-19").kind, "after-range");
+const fixtureDayAfterCheckedAt = new Date(`${snapshot.checkedAt}T00:00:00Z`);
+fixtureDayAfterCheckedAt.setUTCDate(fixtureDayAfterCheckedAt.getUTCDate() + 1);
+assert.equal(
+  resolveBaseRateDate(snapshot, fixtureDayAfterCheckedAt.toISOString().slice(0, 10)).kind,
+  "after-range",
+);
 assert.equal(resolveBaseRateDate(snapshot, "2026-02-30").kind, "invalid");
 assert.throws(() => validateBaseRateDecisions([rows[0], rows[0]]), /중복/);
 assert.throws(() => validateBaseRateDecisions([rows[1], { date: "2008-08-08", rate: 5.25 }]), /바뀌지 않은/);
@@ -57,12 +62,36 @@ assert.deepEqual(parseBaseRateDecisionRows(html), [
   rows[0], rows[1], rows[2], rows[3], rows[4], rows[5],
 ]);
 assertNoOfficialHistoryLoss(realSnapshot, realSnapshot);
-assert.equal(realSnapshot.series.length, 62);
-assert.equal(realSnapshot.firstChangeDate, "1999-05-06");
-assert.equal(realSnapshot.lastChangeDate, "2026-08-27");
-const realTargetDate = resolveBaseRateDate(realSnapshot, "2026-10-18");
+assert.ok(realSnapshot.series.length >= 62);
+assert.equal(realSnapshot.firstChangeDate, realSnapshot.series[0].date);
+assert.equal(realSnapshot.lastChangeDate, realSnapshot.series.at(-1)?.date);
+assert.ok(realSnapshot.checkedAt >= realSnapshot.lastChangeDate);
+validateBaseRateDecisions(realSnapshot.series);
+for (const [date, rate] of [
+  ["2008-10-09", 5],
+  ["2008-10-27", 4.25],
+  ["2020-05-28", 0.5],
+  ["2026-11-26", 3.25],
+] as const) {
+  assert.ok(realSnapshot.series.some((point) => point.date === date && point.rate === rate));
+}
+const beforeLatestDecision = resolveBaseRateDate(realSnapshot, "2026-11-25");
+assert.equal(beforeLatestDecision.kind, "found");
+if (beforeLatestDecision.kind === "found") assert.equal(beforeLatestDecision.point.rate, 3);
+const latestDecision = resolveBaseRateDate(realSnapshot, "2026-11-26");
+assert.equal(latestDecision.kind, "found");
+if (latestDecision.kind === "found") assert.equal(latestDecision.point.rate, 3.25);
+const realTargetDate = resolveBaseRateDate(realSnapshot, realSnapshot.checkedAt);
 assert.equal(realTargetDate.kind, "found");
-if (realTargetDate.kind === "found") assert.equal(realTargetDate.point.rate, 3);
+if (realTargetDate.kind === "found") {
+  assert.deepEqual(realTargetDate.point, realSnapshot.series.at(-1));
+}
+const dayAfterCheckedAt = new Date(`${realSnapshot.checkedAt}T00:00:00Z`);
+dayAfterCheckedAt.setUTCDate(dayAfterCheckedAt.getUTCDate() + 1);
+assert.equal(
+  resolveBaseRateDate(realSnapshot, dayAfterCheckedAt.toISOString().slice(0, 10)).kind,
+  "after-range",
+);
 assert.throws(() => assertNoOfficialHistoryLoss(realSnapshot, {
   ...realSnapshot,
   series: realSnapshot.series.slice(1),

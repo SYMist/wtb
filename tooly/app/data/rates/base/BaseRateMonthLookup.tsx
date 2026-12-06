@@ -13,6 +13,7 @@ const PATH = "/data/rates/base";
 interface BaseRateMonthLookupProps {
   series: Point[];
   latest: Point;
+  current: Point;
   checkedAt?: string;
 }
 
@@ -48,6 +49,7 @@ function emptyRequestedMonth() {
 export default function BaseRateMonthLookup({
   series,
   latest,
+  current,
   checkedAt,
 }: BaseRateMonthLookupProps) {
   // 기본 렌더는 이벤트도 결과도 만들지 않는다. 폼 GET 이동 뒤의 URL만 해석한다.
@@ -59,7 +61,7 @@ export default function BaseRateMonthLookup({
 
   const monthLookup = resolveBaseRateMonth(series, requestedMonth);
   const selectedMonth = monthLookup.kind === "found" ? monthLookup.point : null;
-  const currentDifference = selectedMonth ? latest.rate - selectedMonth.rate : 0;
+  const currentDifference = selectedMonth ? current.rate - selectedMonth.rate : 0;
 
   const monthLookupNotice = (() => {
     switch (monthLookup.kind) {
@@ -85,7 +87,7 @@ export default function BaseRateMonthLookup({
         과거 월 기준금리 바로 찾기
       </h2>
       <p className="mb-4 text-sm text-text-secondary">
-        찾는 연·월을 고르면 그달 말에 유효했던 한국은행 기준금리와 현재값 차이를 확인합니다.
+        찾는 연·월을 고르면 그달 말 ECOS 값과 최신 공식 결정일 기준금리의 차이를 확인합니다.
       </p>
 
       <TrackedUserActionForm
@@ -116,7 +118,7 @@ export default function BaseRateMonthLookup({
       </TrackedUserActionForm>
 
       <p className="mt-3 text-[11px] text-text-secondary">
-        선택 가능한 구간은 {formatYM(series[0].date)}부터 {formatYM(latest.date)}까지입니다. 월말 기준이며, 기준금리는 개인의 실제 대출·예금 금리에 그대로 적용되지 않습니다.
+        선택 가능한 구간은 {formatYM(series[0].date)}부터 {formatYM(latest.date)}까지입니다. 이는 월말 ECOS 수록 구간입니다. 현재값은 별도 공식 변경일 이력에서 확인합니다.
       </p>
 
       {monthLookupNotice && (
@@ -138,16 +140,16 @@ export default function BaseRateMonthLookup({
               </p>
             </div>
             <div>
-              <p className="text-xs text-text-secondary">현재</p>
+              <p className="text-xs text-text-secondary">현재 공식 기준금리</p>
               <p className="mt-1 text-xl font-bold text-primary">
-                {latest.rate.toFixed(2)}%
+                {current.rate.toFixed(2)}%
               </p>
               <p className="mt-1 text-[11px] text-text-secondary">
-                {formatYM(latest.date)} 월말
+                {current.date} 결정
               </p>
             </div>
             <div>
-              <p className="text-xs text-text-secondary">현재와 차이</p>
+              <p className="text-xs text-text-secondary">현재 공식값과 차이</p>
               <p className="mt-1 text-xl font-bold text-text-primary">
                 {currentDifference === 0
                   ? "같음"
@@ -155,14 +157,15 @@ export default function BaseRateMonthLookup({
               </p>
               <p className="mt-1 text-[11px] text-text-secondary">
                 {currentDifference === 0
-                  ? "선택월과 현재가 같습니다."
-                  : `현재가 선택월보다 ${Math.abs(currentDifference).toFixed(2)}%p ${currentDifference > 0 ? "높습니다." : "낮습니다."}`}
+                  ? "선택월과 최신 공식 결정값이 같습니다."
+                  : `최신 공식 결정값이 선택월보다 ${Math.abs(currentDifference).toFixed(2)}%p ${currentDifference > 0 ? "높습니다." : "낮습니다."}`}
               </p>
             </div>
           </div>
           <p className="mt-4 text-xs leading-relaxed text-text-secondary">
-            출처: 한국은행 ECOS · 데이터 기준 {formatYM(latest.date)}
-            {checkedAt && ` · 원천 확인 ${checkedAt}`}. 이 값은 월말의 정책 기준금리이며, 은행 상품·신용 조건에 따른 실제 적용금리는 다를 수 있습니다.
+            선택월 출처: 한국은행 ECOS 월말 시계열 · 최신 수록월 {formatYM(latest.date)}.
+            현재 공식 기준금리 출처: 한국은행 공식 변경 이력 · {current.date} 결정
+            {checkedAt && ` · 이력 확인 ${checkedAt}`}. 은행 상품·신용 조건에 따른 실제 적용금리는 다를 수 있습니다.
           </p>
         </div>
       )}

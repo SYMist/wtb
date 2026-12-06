@@ -1,5 +1,6 @@
 {
-  "baseRate": 3,
+  "baseRate": 3.25,
+  "baseRateDate": "2026-11-26",
   "bankRates": [
     {
       "bank": "KB국민은행",

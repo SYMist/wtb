@@ -6,6 +6,7 @@ import baseData from "@/lib/data/base-rate-series.json";
 import mortgageData from "@/lib/data/mortgage-rate-series.json";
 import depositData from "@/lib/data/deposit-rate-series.json";
 import treasury10yData from "@/lib/data/treasury10y-rate-series.json";
+import baseRateDecisionData from "@/lib/data/base-rate-decisions.json";
 
 type Point = { date: string; rate: number };
 type SeriesData = {
@@ -19,12 +20,13 @@ const base = baseData as SeriesData;
 const mortgage = mortgageData as SeriesData;
 const deposit = depositData as SeriesData;
 const treasury10y = treasury10yData as SeriesData;
+const currentBaseRate = baseRateDecisionData.series.at(-1)!;
 
 const PAGE_URL = "https://tooly.deluxo.co.kr/data/rates";
 
 export const metadata: Metadata = {
   title: "금리 데이터 모음 — 기준금리, 주담대, 예·적금 금리",
-  description: `한국의 핵심 금리 지표 월별 시계열. 기준금리 ${base.latest.rate}%, 주담대 평균 ${mortgage.latest.rate}%, 정기예금 ${deposit.latest.rate}% (최근 기준).`,
+  description: `현재 한국은행 기준금리 ${currentBaseRate.rate}% (${currentBaseRate.date} 결정). 주담대 평균 ${mortgage.latest.rate}%와 정기예금 ${deposit.latest.rate}%의 최신 월별 수록값을 함께 제공합니다.`,
   alternates: { canonical: PAGE_URL },
 };
 
@@ -42,8 +44,8 @@ const cards: RateCard[] = [
   {
     title: "한국은행 기준금리",
     href: "/data/rates/base",
-    value: `${base.latest.rate}%`,
-    valueDate: base.latest.date,
+    value: `${currentBaseRate.rate}%`,
+    valueDate: `${currentBaseRate.date} 결정`,
     average: `${base.stats.average}%`,
     description:
       "금통위가 결정하는 대한민국 정책금리. 모든 시중 금리의 기준점.",
@@ -99,9 +101,7 @@ export default function RatesHubPage() {
             금리 데이터
           </h1>
           <p className="text-sm text-text-secondary">
-            한국의 핵심 금리 지표를 월별 시계열로 제공합니다. 기준금리·대출·
-            예금·채권 금리를 한 곳에서 비교하세요. 모든 데이터는 한국은행 ECOS에
-            기반합니다.
+            현재 정책금리는 한국은행 공식 결정일 이력으로, 대출·예금·채권은 월별 ECOS 시계열로 제공합니다. 자료원별 최신 기준일을 카드에 표시합니다.
           </p>
         </header>
 

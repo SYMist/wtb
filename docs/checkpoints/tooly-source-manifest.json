@@ -5,7 +5,7 @@
     "docs/checkpoints/tooly-source-manifest.json"
   ],
   "fileCount": 363,
-  "totalBytes": 5309103,
+  "totalBytes": 5318452,
   "files": [
     {
       "path": ".claude/launch.json",
@@ -59,8 +59,8 @@
     },
     {
       "path": "CURRENT.md",
-      "bytes": 27330,
-      "sha256": "9d986a8e6779b63297c8c4afe994dcbaee2b10d1280704a220ce77f6721498ca"
+      "bytes": 28758,
+      "sha256": "1359b791dd7b2cec7a01c3effca773c8507b9e71454974183ad28165e2e0da73"
     },
     {
       "path": "design/stitch_tooly_minimalist_finance_blog.zip",
@@ -589,13 +589,13 @@
     },
     {
       "path": "tooly/app/data/rates/base/BaseRateMonthLookup.tsx",
-      "bytes": 6996,
-      "sha256": "ca217e7b85de7734181659ec1b5cafd86016a797e0252beb2411b5bf6036b16b"
+      "bytes": 7159,
+      "sha256": "9378a9378d0457207ea5e3b3fd4081c279d48126f58415d07458c0576b49a11a"
     },
     {
       "path": "tooly/app/data/rates/base/page.tsx",
-      "bytes": 26272,
-      "sha256": "1e1ece00f0232fa3e8a48ffe2a7efd3df21cd929e79878ee0dc8eed82c72149d"
+      "bytes": 27583,
+      "sha256": "a0f6868d7bd3e0cecdc9ae0af40a8eb0d43472f84714ec381cc3a763cb633337"
     },
     {
       "path": "tooly/app/data/rates/deposit/page.tsx",
@@ -609,8 +609,8 @@
     },
     {
       "path": "tooly/app/data/rates/page.tsx",
-      "bytes": 6730,
-      "sha256": "b2f1eb768113f125bba8661c1b65c58d8e560ac975d2c8d89b184f2cba66287f"
+      "bytes": 6893,
+      "sha256": "3bfd485375873d92afddf0592e1091d68e3fd7587c96ade9fd4ffc8883d70172"
     },
     {
       "path": "tooly/app/data/rates/treasury-10y/page.tsx",
@@ -874,8 +874,8 @@
     },
     {
       "path": "tooly/app/finance/rent-conversion/RentConversionClient.tsx",
-      "bytes": 19748,
-      "sha256": "a5b1398a9ea56229b2020f0c89fe4652cb8c353d7e9c90aef2bc71a07a857b3f"
+      "bytes": 19758,
+      "sha256": "be029dc9ac7270b23fc63587a28447941f7436ed52c871ca9b9a449dda2cac9a"
     },
     {
       "path": "tooly/app/finance/revolving-calculator/layout.tsx",
@@ -1504,13 +1504,13 @@
     },
     {
       "path": "tooly/lib/data/base-rate-decisions.json",
-      "bytes": 3854,
-      "sha256": "31bc16b2b585e30378eeaa0b01787a5aa5185455143136f40f4a08490d9a585d"
+      "bytes": 3914,
+      "sha256": "ed24eb7a5ea7a3deda56aa34d7d5df18bdbb136d348f91ba48a7eed88c21ed37"
     },
     {
       "path": "tooly/lib/data/base-rate-decisions.test.ts",
-      "bytes": 3621,
-      "sha256": "5b8206aedef058ab3bee1531683b969a96b170f91c76c9f5f7e864823318cebe"
+      "bytes": 4928,
+      "sha256": "2a19fec39eb673140c8e275fedd8335ba9e843cf290e0040a8acd53d997f83c3"
     },
     {
       "path": "tooly/lib/data/base-rate-decisions.ts",
@@ -1529,8 +1529,8 @@
     },
     {
       "path": "tooly/lib/data/base-rate-series.json",
-      "bytes": 18251,
-      "sha256": "0badfb48c37ee04a85006ddc4e55307526ca3d25e1a35f09625ae6804263dda8"
+      "bytes": 18305,
+      "sha256": "474bb1b057beda43648f09b7e183d9624ab93e7f78b679b269ba78b163b2b938"
     },
     {
       "path": "tooly/lib/data/calculators.ts",
@@ -1539,8 +1539,8 @@
     },
     {
       "path": "tooly/lib/data/cnykrw-rate-series.json",
-      "bytes": 14982,
-      "sha256": "26228f75ca025f52ec224c38ce7c6a3c3267ce33d755597956686c029a2e5154"
+      "bytes": 15100,
+      "sha256": "28cd214e8ef2e308c0be7e89cb9c4b102c2b2e4a39a7257de203a1f5f19ac815"
     },
     {
       "path": "tooly/lib/data/cpi-compare.ts",
@@ -1549,23 +1549,23 @@
     },
     {
       "path": "tooly/lib/data/cpi-index-series.json",
-      "bytes": 43777,
-      "sha256": "a6179bb2e5cdab7bf5f69836d42363b26ec450dda2076030b3dbb189182d8643"
+      "bytes": 43895,
+      "sha256": "aee4b14ad5af2e2d1d2f01e088d87144da2ff29b77007eb219e9977792db17cf"
     },
     {
       "path": "tooly/lib/data/cpi-rate-series.json",
-      "bytes": 41882,
-      "sha256": "c110f5a4a39efdccab982d72618b731bd19590dd8336e44df5181acf2efa725a"
+      "bytes": 41996,
+      "sha256": "fc78b2fedb5f2f9af5f43d81ea9380e0de90097cca3d39b62117e352a83f3672"
     },
     {
       "path": "tooly/lib/data/deposit-rate-series.json",
-      "bytes": 17373,
-      "sha256": "27676b3953543d3f6ad18434664de1bbaf924f841b1a67a1aadffefcbd0003c2"
+      "bytes": 17490,
+      "sha256": "0e0bd286081b0a43000b67a5e64e95231e57515d73ff25eab5871065f10c5871"
     },
     {
       "path": "tooly/lib/data/eurkrw-rate-series.json",
-      "bytes": 20252,
-      "sha256": "3de90483cb4e674bf1edd71703de593d17ea3920de94f4dc2df669b88287ee43"
+      "bytes": 20372,
+      "sha256": "fecce9ab95fc9daf7121298d4991f18d7ae92c720fffc85a81f959a651f84fe2"
     },
     {
       "path": "tooly/lib/data/exchange-compare.test.ts",
@@ -1579,8 +1579,8 @@
     },
     {
       "path": "tooly/lib/data/exchange-rates.json",
-      "bytes": 509,
-      "sha256": "06f16d7a0d72b69358a3506cb74018eac52fafdaa734c00fff1f71fef9589138"
+      "bytes": 511,
+      "sha256": "19ceabe4bcb36e594fa2aa95c81ef4889a6b1e37cf8494fbec16a5493bbae85f"
     },
     {
       "path": "tooly/lib/data/exchange-spending.test.ts",
@@ -1614,18 +1614,18 @@
     },
     {
       "path": "tooly/lib/data/interest-rates.json",
-      "bytes": 514,
-      "sha256": "e91f24c8fe4a02f0b060882ae009c450df3ccc85c8ad7a138a4e1a2916fae69d"
+      "bytes": 549,
+      "sha256": "eee0b058bf94b39368bd325a8d51a1137837b76e269d1abf58d235461cc5e71e"
     },
     {
       "path": "tooly/lib/data/jpykrw-rate-series.json",
-      "bytes": 33547,
-      "sha256": "df2e52ac591846a47cba98a1cca499ab82f5450c2e99b90ffe28ed8290062202"
+      "bytes": 33664,
+      "sha256": "e1971d28bcebd97c6996939ff2242a564a6a13a9aa7dc74eb614751e176886ba"
     },
     {
       "path": "tooly/lib/data/mortgage-rate-series.json",
-      "bytes": 17365,
-      "sha256": "b6998ee135c3240b3bba3c05c8f460ada1069600ba6eb27f4631a8eb5d13b543"
+      "bytes": 17479,
+      "sha256": "3c95f136369ee344d87fa74c48a67b3ef3ca41a70a84daf5cbaf6f40168107fa"
     },
     {
       "path": "tooly/lib/data/tax-rates.ts",
@@ -1634,13 +1634,13 @@
     },
     {
       "path": "tooly/lib/data/treasury10y-rate-series.json",
-      "bytes": 17997,
-      "sha256": "4653fcb4604f2c3182469f3d91ae482fc065e65a183ee6f4f5088ec86ac3806c"
+      "bytes": 18110,
+      "sha256": "7cc9e7632952fcd49b01cbdb099a75555b20846d85ce6e554bfaa49c20a30038"
     },
     {
       "path": "tooly/lib/data/us-treasury-interpretation.json",
-      "bytes": 1698290,
-      "sha256": "4a94d639998564c1db3a87b79c79508256e5e7c8fb067054aca5b64974ee8506"
+      "bytes": 1701587,
+      "sha256": "bf6ce335c59d3b586f3a4f978849ac5e176518f9201bba05c84fbe5d37e4d98f"
     },
     {
       "path": "tooly/lib/data/us-treasury-interpretation.test.ts",
@@ -1654,8 +1654,8 @@
     },
     {
       "path": "tooly/lib/data/usdkrw-rate-series.json",
-      "bytes": 33627,
-      "sha256": "05c8cf538097bc0d6c9605dc5d018189152c7ef24a55176f7737e3a391ec8ca1"
+      "bytes": 33749,
+      "sha256": "c5445ec1dc8325fb01c7cb60eb8d84c66a199f40030c8418d8b78440a292fcbe"
     },
     {
       "path": "tooly/lib/data/yearly-rate-average.ts",
@@ -1769,8 +1769,8 @@
     },
     {
       "path": "tooly/scripts/fetch-interest-rates.ts",
-      "bytes": 3063,
-      "sha256": "098f0d8ee1ebee58baa871aec798010641a1a0c79ae4ed664998aabb1cbea61c"
+      "bytes": 3529,
+      "sha256": "1478d9cd72c317421dc4d2d088716f90d1fb3d9dbd9da05a6602ad7f2d96af15"
     },
     {
       "path": "tooly/scripts/fetch-jpykrw-rate-series.ts",
